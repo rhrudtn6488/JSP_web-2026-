@@ -1,0 +1,495 @@
+@charset "UTF-8";
+
+/* =========================================================
+   NB 통합 스타일 (목록/상세/글쓰기/수정/답글)
+   - 요구사항: 화면들 디자인 통일, 테이블 그림자 제거, 깔끔한 스타일
+   - 적용: 기존 JSP HTML은 그대로 두고 CSS만 교체하는 것을 목표
+   - 파일명 예시: ./css/NB.css (또는 board.css)
+========================================================= */
+:root {
+	--page: #f6f7f8;
+	--card: #ffffff;
+	--text: #111827;
+	--muted: #6b7280;
+	--line: #e5e7eb;
+	--soft: #f3f4f6;
+	--primary: #16a34a;
+	--primary-soft: rgba(22, 163, 74, 0.10);
+	--primary-line: rgba(22, 163, 74, 0.22);
+	--danger: #ef4444;
+	--danger-soft: rgba(239, 68, 68, 0.10);
+	--danger-line: rgba(239, 68, 68, 0.22);
+	--radius: 12px;
+	--radius-sm: 10px;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html, body {
+	height: 100%;
+}
+
+body {
+	margin: 0;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+		"Noto Sans KR", Arial, sans-serif;
+	color: var(--text);
+	background: var(--page);
+	line-height: 1.6;
+}
+
+/* center 기반 레이아웃을 쓰는 JSP를 위해 컨테이너처럼 처리 */
+center {
+	display: block;
+	width: min(980px, 94%);
+	margin: 24px auto;
+}
+
+/* 공통 제목 */
+h1, h2, h3 {
+	margin: 0;
+}
+
+h2 {
+	text-align: left;
+	font-size: 20px;
+	font-weight: 900;
+	letter-spacing: -0.02em;
+	margin: 0 0 14px;
+}
+
+h3 {
+	text-align: left;
+	font-size: 14px;
+	font-weight: 900;
+	margin: 18px 0 10px;
+}
+
+/* 글쓰기 링크 영역(#write) 통일 */
+#write {
+	display: flex;
+	justify-content: center;
+	margin: 8px 0 14px;
+}
+
+#write a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: 9px 14px;
+	border-radius: 999px;
+	text-decoration: none;
+	font-weight: 900;
+	color: #374151;
+	background: #ffffff;
+	border: 1px solid var(--line);
+}
+
+#write a:hover {
+	background: #f9fafb;
+}
+
+/* =========================================================
+   TABLE (목록/상세/댓글) - 그림자 제거, 카드 느낌은 border+radius만
+========================================================= */
+.table {
+	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
+	background: var(--card);
+	border: 1px solid var(--line);
+	border-radius: var(--radius);
+	overflow: hidden;
+	table-layout: fixed; /* 컬럼 안정 */
+}
+
+.table th, .table td {
+	padding: 12px 14px;
+	border-bottom: 1px solid rgba(229, 231, 235, 0.9);
+	font-size: 14px;
+	vertical-align: middle;
+	word-break: break-word;
+}
+
+.table tr:last-child th, .table tr:last-child td {
+	border-bottom: none;
+}
+
+.table thead th {
+	background: #f3f4f6;
+	color: #374151;
+	font-weight: 900;
+	text-align: center;
+}
+
+.table tbody th {
+	background: #f3f4f6;
+	color: #374151;
+	font-weight: 900;
+	text-align: center;
+}
+
+.table td {
+	background: #ffffff;
+	color: #111827;
+	text-align: left;
+}
+
+/* hover (목록에서만 자연스럽게) */
+.table.table-hover tbody tr:hover td {
+	background: #f9fafb;
+}
+
+/* =========================================================
+   목록 페이지(NBList.jsp)에서 제목 링크 스타일
+========================================================= */
+a {
+	color: #2563eb;
+	text-decoration: none;
+}
+
+a:hover {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+/* 제목 칸을 왼쪽정렬로 쓰고 싶으면 td에 align="left" 그대로 OK */
+
+/* =========================================================
+   상세보기(게시 글보기) - 같은 테이블이지만 제목/내용만 강조
+   (센터 안 첫 번째 table은 상세용으로 많이 사용)
+========================================================= */
+center>table.table:first-of-type tbody tr:nth-child(3) td {
+	font-size: 14px;
+	font-weight: 900;
+	padding-top: 14px;
+	padding-bottom: 14px;
+}
+
+center>table.table:first-of-type tbody tr:nth-child(4) td {
+	white-space: pre-wrap;
+	line-height: 1.9;
+	padding-top: 14px;
+	padding-bottom: 16px;
+}
+
+/* 상세보기 버튼 행 */
+center>table.table:first-of-type tbody tr:last-child th {
+	background: #ffffff;
+	text-align: center;
+	padding: 14px;
+}
+
+/* =========================================================
+   입력 폼(글쓰기/수정/답글) - 너비 통일, 깔끔
+========================================================= */
+input[type="text"], input[type="password"], textarea {
+	width: 100%;
+	max-width: 520px; /* 중앙 정렬 시 너무 길지 않게 */
+	padding: 10px 12px;
+	border-radius: var(--radius-sm);
+	border: 1px solid #cfd4dc;
+	background: #ffffff;
+	font-size: 14px;
+	outline: none;
+}
+
+textarea {
+	min-height: 160px;
+	resize: vertical;
+}
+
+input[type="text"]:focus, input[type="password"]:focus, textarea:focus {
+	border-color: #9ca3af;
+	background: #ffffff;
+}
+
+/* 테이블 안 input/textarea는 적당히 줄이고 가운데 느낌 */
+.table td input[type="text"], .table td input[type="password"], .table td textarea
+	{
+	max-width: 520px;
+}
+
+/* =========================================================
+   버튼 - 모든 화면 통일 (pill, border, 포인트 컬러)
+========================================================= */
+input[type="button"], input[type="submit"], input[type="reset"] {
+	appearance: none;
+	-webkit-appearance: none;
+	border-radius: 999px;
+	border: 1px solid var(--line);
+	background: #ffffff;
+	color: #111827;
+	padding: 9px 14px;
+	font-weight: 900;
+	cursor: pointer;
+	margin: 0 4px;
+}
+
+input[type="button"]:hover, input[type="submit"]:hover, input[type="reset"]:hover
+	{
+	background: #f9fafb;
+}
+
+/* primary 느낌(답글달기/글쓰기/등록 계열) */
+input[type="button"][value="답글달기"], input[type="submit"], input[type="button"][value="글쓰기"],
+	input[type="button"][value="답글등록"], input[type="submit"][value="답글등록"],
+	input[type="submit"][value="등록"], input[type="submit"][value="수정하기"] {
+	background: var(--primary-soft);
+	border-color: var(--primary-line);
+	color: var(--primary);
+}
+
+/* danger 느낌(글삭제) */
+input[type="button"][value="글삭제"], input[type="submit"][value="삭제"] {
+	background: var(--danger-soft);
+	border-color: var(--danger-line);
+	color: #b91c1c;
+}
+
+/* 버튼 줄에서 인라인 form 줄바꿈 방지 */
+#deleteForm {
+	display: inline;
+}
+
+/* =========================================================
+   페이징(목록 페이지) - 버튼 스타일로 통일
+========================================================= */
+.paging {
+	display: flex;
+	justify-content: center;
+	gap: 8px;
+	margin: 14px 0 8px;
+}
+
+.paging a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 36px;
+	height: 34px;
+	padding: 0 12px;
+	border-radius: 999px;
+	background: #ffffff;
+	border: 1px solid var(--line);
+	color: #374151;
+	font-weight: 900;
+	text-decoration: none;
+}
+
+.paging a:hover {
+	background: #f9fafb;
+}
+
+/* =========================================================
+   댓글/답글 테이블(두 번째 table) 글자 튐 방지
+========================================================= */
+center>h3+table.table td {
+	font-size: 14px;
+	line-height: 1.65;
+	vertical-align: top;
+}
+
+center>h3+table.table b {
+	font-size: 14px;
+	font-weight: 900;
+}
+
+/* 답글 들여쓰기 유지 */
+center>h3+table.table td[style*="padding-left"] {
+	white-space: pre-wrap;
+}
+
+/* =========================================================
+   Responsive
+========================================================= */
+@media ( max-width : 640px) {
+	center {
+		width: 94%;
+		margin: 18px auto;
+	}
+	h2 {
+		font-size: 18px;
+	}
+	.table th, .table td {
+		padding: 10px 10px;
+		font-size: 13px;
+	}
+	input[type="text"], input[type="password"], textarea {
+		max-width: 100%;
+	}
+}
+
+/* ============================
+   상세보기 테이블 완전 밀착
+============================ */
+.nb-view table {
+	width: 100% !important;
+	table-layout: fixed !important;
+	border-collapse: collapse;
+}
+
+/* 모든 셀 기본 */
+.nb-view th, .nb-view td {
+	padding: 14px 16px;
+	box-sizing: border-box;
+}
+
+/* 왼쪽 라벨 영역 */
+.nb-view th {
+	width: 18%;
+	background: #f3f4f6;
+	text-align: center;
+	font-weight: bold;
+}
+
+/* 오른쪽 값 영역 */
+.nb-view td {
+	width: 32%;
+	background: #ffffff;
+	text-align: left;
+}
+
+/* 제목/내용 (colspan=3) */
+.nb-view td[colspan="3"] {
+	width: 82% !important;
+}
+
+/* 상단 1행: 글번호 / 조회수 균등 */
+.nb-view tr:first-child th, .nb-view tr:first-child td {
+	width: 25%;
+}
+
+/* 줄 높이 균일 */
+.nb-view tr {
+	height: 48px;
+}
+
+/* 내용 줄은 높이 자동 */
+.nb-view tr:nth-child(4) {
+	height: auto;
+} /* ==================================================
+   답글 작성 페이지를 '게시글 보기' 톤으로 통일
+   적용 조건: <body class="nb-view nb-reply">
+================================================== */
+
+/* 페이지 폭 통일 */
+.nb-view.nb-reply center {
+	display: block;
+	width: min(1100px, 96%);
+	margin: 20px auto;
+}
+
+/* 제목 통일 */
+.nb-view.nb-reply h2 {
+	text-align: left;
+	margin: 0 0 14px;
+	font-size: 22px;
+	font-weight: 900;
+	letter-spacing: -0.02em;
+}
+
+/* 답글 작성 테이블을 카드형으로 */
+.nb-view.nb-reply table.table {
+	width: 100% !important;
+	border-collapse: separate;
+	border-spacing: 0;
+	table-layout: fixed;
+	background: #fff;
+	border: 1px solid #e5e7eb;
+	border-radius: 12px;
+	overflow: hidden;
+}
+
+/* 셀 공통 */
+.nb-view.nb-reply table.table th, .nb-view.nb-reply table.table td {
+	padding: 14px 16px;
+	border-bottom: 1px solid #eef2f7;
+	font-size: 14px;
+}
+
+/* 왼쪽 라벨(th) - 게시글 보기랑 동일하게 */
+.nb-view.nb-reply table.table th {
+	background: #f3f4f6;
+	color: #374151;
+	font-weight: 900;
+	text-align: center;
+	width: 160px;
+}
+
+/* 입력 들어가는 td */
+.nb-view.nb-reply table.table td {
+	background: #fff;
+	text-align: left;
+}
+
+/* input/textarea를 오른쪽 스타일처럼 */
+.nb-view.nb-reply input[type="text"], .nb-view.nb-reply input[type="password"],
+	.nb-view.nb-reply textarea {
+	width: 100%;
+	max-width: 720px;
+	padding: 12px 14px;
+	border-radius: 10px;
+	border: 1px solid #d1d5db;
+	background: #ffffff;
+	font-size: 14px;
+	outline: none;
+	box-sizing: border-box;
+}
+
+.nb-view.nb-reply textarea {
+	min-height: 220px;
+	resize: vertical;
+	line-height: 1.7;
+}
+
+/* 포커스 */
+.nb-view.nb-reply input[type="text"]:focus, .nb-view.nb-reply input[type="password"]:focus,
+	.nb-view.nb-reply textarea:focus {
+	border-color: #9ca3af;
+	background: #fff;
+}
+
+/* 버튼 줄: 가운데 정렬(게시글 보기 톤) */
+.nb-view.nb-reply table.table tr:last-child td, .nb-view.nb-reply table.table tr:last-child th
+	{
+	border-bottom: none;
+	background: #fff;
+	padding: 18px 16px;
+	text-align: center;
+}
+
+/* 버튼을 게시글 보기와 똑같은 pill로 */
+.nb-view.nb-reply input[type="button"], .nb-view.nb-reply input[type="submit"],
+	.nb-view.nb-reply input[type="reset"] {
+	appearance: none;
+	border: 1px solid #d1d5db;
+	background: #fff;
+	color: #111827;
+	padding: 9px 16px;
+	border-radius: 999px;
+	font-weight: 900;
+	cursor: pointer;
+	margin: 0 8px;
+}
+
+/* hover */
+.nb-view.nb-reply input[type="button"]:hover, .nb-view.nb-reply input[type="submit"]:hover,
+	.nb-view.nb-reply input[type="reset"]:hover {
+	background: #f9fafb;
+}
+
+/* '답글등록'은 초록 톤 */
+.nb-view.nb-reply input[type="submit"], .nb-view.nb-reply input[value="답글등록"]
+	{
+	background: #eaf7ee;
+	border-color: #b7e1c2;
+	color: #137a35;
+}
+
+/* '취소'는 중립 */
+.nb-view.nb-reply input[value="취소"] {
+	background: #fff;
+}
